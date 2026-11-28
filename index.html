@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b1d" />
+  <meta name="description" content="Portfolio de Farah Bounouara, étudiante en 5e année à l'ENSTTIC, spécialité Télécommunications et Réseaux IP. Réseaux, cloud, systèmes distribués et cybersécurité." />
+  <title>Farah Bounouara — Télécommunications & Réseaux IP</title>
+  <style>
+    :root {
+      --bg: #050b1d;
+      --bg-soft: #09142c;
+      --panel: rgba(12, 24, 48, .78);
+      --panel-2: #0b1933;
+      --line: rgba(99, 155, 207, .22);
+      --text: #f1f6ff;
+      --muted: #93a7c5;
+      --muted-2: #6f85a7;
+      --cyan: #08d9ee;
+      --blue: #3687ff;
+      --green: #19c993;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+      --radius: 22px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 78% 8%, rgba(22, 105, 195, .16), transparent 28rem),
+        radial-gradient(circle at 8% 35%, rgba(0, 217, 238, .08), transparent 25rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .mono, .eyebrow, .nav a, .section-index, .terminal-tag, .qr-label, .small-label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid rgba(101, 150, 206, .15);
+      background: rgba(5, 11, 29, .84); backdrop-filter: blur(18px);
+    }
+    .navrow { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.04em; font-size: 18px; white-space: nowrap; }
+    .brand-mark { color: var(--cyan); font-family: Consolas, monospace; font-size: 23px; font-weight: 700; }
+    .brand-name { color: #fff; }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+    .nav a { color: #91a6c7; font-size: 13px; transition: color .2s ease; white-space: nowrap; }
+    .nav a::before { content: "/ "; color: #425a7f; }
+    .nav a:hover, .nav a.active { color: var(--cyan); }
+    .nav-social { display: flex; align-items: center; gap: 16px; padding-left: 22px; margin-left: 2px; border-left: 1px solid var(--line); }
+    .icon-link { width: 22px; height: 22px; display: inline-flex; color: #91a6c7; transition: color .2s, transform .2s; }
+    .icon-link:hover { color: var(--cyan); transform: translateY(-2px); }
+    .icon-link svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--cyan); border-radius: 10px; padding: 9px 11px; cursor: pointer; }
+    .hero { padding: 58px 0 88px; min-height: 610px; display: flex; align-items: center; }
+    .hero-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(34px, 6vw, 82px); align-items: center; }
+    .terminal-tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border: 1px solid rgba(0, 213, 238, .32); background: rgba(4, 28, 54, .66); border-radius: 8px; color: var(--cyan); font-size: 12px; letter-spacing: .02em; }
+    .terminal-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(25, 201, 147, .8); }
+    .hero-main { min-width: 0; }
+    .identity { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 24px; align-items: center; margin: 38px 0 20px; }
+    .avatar { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(0, 217, 238, .8); color: var(--cyan); background: radial-gradient(circle at 35% 25%, rgba(0, 217, 238, .19), transparent 58%), #08142b; box-shadow: 0 0 34px rgba(0, 217, 238, .16), inset 0 0 24px rgba(0, 217, 238, .07); font-family: Consolas, monospace; font-size: 34px; font-weight: 700; letter-spacing: -.08em; }
+    h1 { margin: 0; line-height: .98; letter-spacing: -.055em; font-size: clamp(46px, 6vw, 76px); font-weight: 850; }
+    h1 .surname { display: block; color: #f4f7ff; }
+    h1 .firstname { display: block; margin-top: 8px; background: linear-gradient(95deg, var(--cyan), #2688ff 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-title { margin: 18px 0 22px; display: flex; align-items: center; gap: 13px; color: #9cb3d4; font-family: Consolas, monospace; font-size: clamp(17px, 2vw, 23px); }
+    .hero-title svg { width: 22px; height: 22px; stroke: #3c9fff; flex: 0 0 auto; }
+    .hero-summary { max-width: 690px; margin: 0; padding: 1px 0 1px 22px; border-left: 2px solid rgba(0, 217, 238, .7); color: #a9bddb; font-size: 17px; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+    .btn { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 10px; padding: 0 22px; font-weight: 650; font-size: 14px; border: 1px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #03101f; background: linear-gradient(100deg, #04cadd, #16aef0); box-shadow: 0 10px 26px rgba(0, 190, 224, .16); }
+    .btn-secondary { color: var(--cyan); background: rgba(11, 24, 48, .72); border-color: rgba(0, 217, 238, .32); }
+    .btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .qr-card { border: 1px solid rgba(113, 154, 207, .2); background: linear-gradient(155deg, rgba(11, 23, 45, .9), rgba(7, 17, 37, .76)); border-radius: 20px; padding: 24px 24px 21px; text-align: center; box-shadow: var(--shadow); }
+    .qr-label { color: var(--cyan); font-size: 13px; margin-bottom: 17px; }
+    .qr-frame { background: #fff; padding: 10px; border-radius: 13px; width: 180px; max-width: 100%; margin: 0 auto; }
+    .qr-frame img { display: block; width: 100%; height: auto; }
+    .qr-caption { margin: 17px 0 0; color: var(--muted-2); font-family: Consolas, monospace; font-size: 11px; }
+    .qr-caption::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; box-shadow: 0 0 10px rgba(25, 201, 147, .7); }
+    .section { padding: 76px 0; border-top: 1px solid rgba(100, 148, 205, .13); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 32px; }
+    .section-index { color: var(--cyan); font-size: 12px; margin-bottom: 7px; }
+    h2 { margin: 0; font-size: clamp(29px, 4vw, 40px); letter-spacing: -.045em; line-height: 1.12; }
+    .section-lead { max-width: 520px; color: var(--muted); margin: 10px 0 0; font-size: 15px; }
+    .soft-label { color: #607a9f; font: 12px Consolas, monospace; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; }
+    .glass { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 27px; box-shadow: 0 15px 45px rgba(0,0,0,.12); }
+    .glass p { color: #aabbd5; margin: 0 0 13px; }
+    .glass p:last-child { margin-bottom: 0; }
+    .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .focus-card { border: 1px solid rgba(94, 151, 208, .18); background: rgba(12, 27, 52, .74); border-radius: 15px; padding: 18px; min-height: 112px; }
+    .focus-card .focus-icon { color: var(--cyan); font-size: 20px; margin-bottom: 7px; }
+    .focus-card strong { display: block; font-size: 14px; }
+    .focus-card span { color: var(--muted-2); font-size: 12px; }
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: 24px; padding: 22px 24px; background: rgba(9, 22, 44, .7); border: 1px solid var(--line); border-radius: 17px; }
+    .timeline-date { color: var(--cyan); font: 13px Consolas, monospace; padding-top: 3px; }
+    .timeline-content h3 { margin: 0 0 4px; font-size: 17px; }
+    .timeline-org { color: #9bb0d0; font-size: 13px; margin-bottom: 10px; }
+    .timeline-content ul { color: var(--muted); margin: 0; padding-left: 18px; font-size: 14px; }
+    .timeline-content li + li { margin-top: 5px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(12, 26, 52, .94), rgba(7, 18, 39, .94)); border-radius: 19px; padding: 26px; min-height: 225px; }
+    .project-card::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; right: -66px; bottom: -84px; background: rgba(0, 201, 235, .07); filter: blur(2px); }
+    .project-number { color: var(--cyan); font: 12px Consolas, monospace; }
+    .project-card h3 { margin: 13px 0 9px; font-size: 20px; }
+    .project-card p { margin: 0 0 17px; color: var(--muted); font-size: 14px; max-width: 480px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .project-card a.repo{position:relative;z-index:1;display:inline-block;margin-top:16px;color:var(--cyan);font-size:13px;font-weight:600;text-decoration:none}
+    .project-card a.repo:hover{text-decoration:underline}
+    .repo-note{display:inline-block;margin-top:16px;color:var(--muted);font:11px Consolas,monospace}
+    .tag { padding: 5px 9px; border: 1px solid rgba(0, 217, 238, .21); border-radius: 20px; color: #8bcfe5; background: rgba(0, 180, 220, .06); font: 11px Consolas, monospace; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .skill-card { border: 1px solid var(--line); background: var(--panel); border-radius: 17px; padding: 23px; }
+    .skill-card h3 { margin: 0 0 13px; font-size: 15px; }
+    .skill-card p { color: var(--muted); margin: 0; font-size: 14px; line-height: 1.9; }
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .cert-card { border: 1px solid var(--line); background: var(--panel); border-radius: 17px; padding: 21px; }
+    .cert-icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--cyan); background: rgba(0, 217, 238, .1); margin-bottom: 14px; font-size: 19px; }
+    .cert-card h3 { margin: 0 0 5px; font-size: 15px; }
+    .cert-card p { margin: 0; color: var(--muted-2); font-size: 12px; }
+    .progress { height: 5px; margin-top: 15px; border-radius: 10px; background: #1c2b45; overflow: hidden; }
+    .progress span { display: block; height: 100%; width: 88%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+    .progress-note { display: flex; justify-content: space-between; color: var(--muted-2); font: 10px Consolas, monospace; margin-top: 7px; }
+    .languages { display: flex; flex-wrap: wrap; gap: 12px; }
+    .language { flex: 1 1 170px; border: 1px solid var(--line); background: rgba(9, 22, 44, .75); border-radius: 14px; padding: 17px 19px; }
+    .language strong { display: block; font-size: 15px; }
+    .language span { color: var(--muted); font: 12px Consolas, monospace; }
+    .contact-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 32px; border: 1px solid rgba(0, 217, 238, .22); border-radius: 22px; background: radial-gradient(circle at 90% 10%, rgba(25, 121, 205, .18), transparent 19rem), rgba(10, 24, 48, .85); }
+    .contact-panel h2 { margin-bottom: 10px; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 21px; }
+    .contact-links a { color: var(--cyan); font-size: 14px; border-bottom: 1px solid rgba(0,217,238,.25); padding-bottom: 3px; }
+    footer { border-top: 1px solid rgba(100, 148, 205, .13); padding: 24px 0 32px; color: #647c9f; font: 11px Consolas, monospace; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .footer-row a { color: #8ca5c7; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; }
+      .qr-card { padding: 18px; }
+      .qr-frame { width: 150px; }
+      .identity { grid-template-columns: 100px minmax(0, 1fr); gap: 18px; }
+      .avatar { width: 100px; height: 100px; font-size: 28px; }
+      .cert-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      .navrow { min-height: 66px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .nav { display: none; position: absolute; left: 0; right: 0; top: 66px; padding: 18px 24px 22px; background: rgba(5, 11, 29, .98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav.open { display: flex; }
+      .nav-social { border-left: 0; margin: 4px 0 0; padding: 0; }
+      .hero { padding: 47px 0 58px; min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .identity { grid-template-columns: 78px minmax(0,1fr); margin: 27px 0 16px; gap: 14px; }
+      .avatar { width: 78px; height: 78px; font-size: 23px; }
+      h1 { font-size: clamp(38px, 10vw, 58px); }
+      .hero-title { font-size: 16px; margin: 14px 0 16px; }
+      .hero-summary { font-size: 15px; }
+      .hero-actions { margin-top: 27px; }
+      .qr-card { display: none; }
+      .section { padding: 57px 0; }
+      .section-head { display: block; margin-bottom: 23px; }
+      .soft-label { display: inline-block; margin-top: 12px; }
+      .about-grid, .projects-grid, .skills-grid, .cert-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 7px; padding: 20px; }
+      .focus-grid { grid-template-columns: 1fr 1fr; }
+      .contact-panel { grid-template-columns: 1fr; padding: 25px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap navrow">
+      <a class="brand" href="#accueil" aria-label="Farah Bounouara, accueil"><span class="brand-mark">&gt;_</span><span class="brand-name">BOUNOUARA.F</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ <span>Menu</span></button>
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#experiences">Expériences</a>
+        <a href="#projets">Projets</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#competences">Compétences</a>
+        <a href="#contact">Contact</a>
+        <span class="nav-social">
+          <a class="icon-link" href="https://www.linkedin.com/in/bounouara-farah-426b2a306" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/><circle cx="5" cy="5" r="1"/></svg>
+          </a>
+          <a class="icon-link" href="https://github.com/bounouarafarah" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a class="icon-link" href="mailto:farah.bounouara@ensttic.dz" aria-label="Envoyer un e-mail">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <div class="terminal-tag"><span class="dot"></span> ENSTTIC · ORAN, ALGÉRIE · 5e ANNÉE</div>
+          <div class="identity">
+            <div class="avatar" aria-label="Initiales Farah Bounouara">FB</div>
+            <h1><span class="surname">BOUNOUARA</span><span class="firstname">Farah</span></h1>
+          </div>
+          <div class="hero-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5h15.2a3.8 3.8 0 0 0 .3-7.6A6.4 6.4 0 0 0 6.2 9.3 4.6 4.6 0 0 0 3 18.5Z"/></svg>
+            Télécommunications & Réseaux IP
+          </div>
+          <p class="hero-summary">Mon objectif est d'approfondir mes compétences en réseaux, cloud computing et systèmes distribués, puis de contribuer à la conception, à l'administration et à la sécurisation des infrastructures numériques.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experiences">Découvrir mon parcours <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a class="btn btn-secondary" href="CV_Farah_Bounouara_2026-2027.pdf" download>Télécharger mon CV <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+          </div>
+        </div>
+        <aside class="qr-card" aria-label="Lien vers le profil LinkedIn">
+          <div class="qr-label">SCANNER POUR ME RETROUVER</div>
+          <a class="qr-frame" href="https://www.linkedin.com/in/bounouara-farah-426b2a306" target="_blank" rel="noreferrer" aria-label="Ouvrir mon profil LinkedIn"><img src="assets/qr-linkedin.png" alt="QR code vers le profil LinkedIn de Farah Bounouara" /></a>
+          <p class="qr-caption">PROFIL LINKEDIN</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="apropos">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-index">01 / À PROPOS</div><h2>Construire des infrastructures<br/>connectées et sécurisées.</h2><p class="section-lead">Un parcours en télécommunications et réseaux IP, avec un intérêt croissant pour le cloud et les systèmes distribués.</p></div>
+          <span class="soft-label">PROFIL & OBJECTIFS</span>
+        </div>
+        <div class="about-grid">
+          <div class="glass reveal">
+            <p>Je suis étudiante en cinquième année à l'École Nationale Supérieure des Télécommunications et des Technologies de l'Information et de la Communication (ENSTTIC) d'Oran, en spécialité Télécommunications et Réseaux IP.</p>
+            <p>Ma formation m'a permis d'aborder les architectures réseau, le routage, les systèmes d'exploitation et les infrastructures de télécommunications. Mes stages m'ont également donné une première découverte des environnements opérationnels d'un opérateur et d'un fournisseur de télécommunications.</p>
+            <p>Je souhaite poursuivre mes études en master afin d'approfondir les réseaux avancés, les infrastructures cloud et les systèmes distribués, tout en développant mes compétences en sécurité des infrastructures.</p>
+          </div>
+          <div class="focus-grid reveal">
+            <div class="focus-card"><div class="focus-icon">⌘</div><strong>Réseaux IP</strong><span>Routage, commutation, TCP/IP</span></div>
+            <div class="focus-card"><div class="focus-icon">☁</div><strong>Cloud & Data Center</strong><span>Infrastructures et virtualisation</span></div>
+            <div class="focus-card"><div class="focus-icon">⇄</div><strong>Systèmes distribués</strong><span>Architectures et services</span></div>
+            <div class="focus-card"><div class="focus-icon">◇</div><strong>Cybersécurité</strong><span>Protection des infrastructures</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="parcours">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">02 / FORMATION</div><h2>Parcours académique</h2><p class="section-lead">Une formation d'ingénieur d'État en télécommunications, actuellement en cinquième année.</p></div><span class="soft-label">2022 — 2027</span></div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><div class="timeline-date">2022 — 2027 · EN COURS</div><div class="timeline-content"><h3>Formation d'ingénieur d'État en télécommunications</h3><div class="timeline-org">ENSTTIC — École Nationale Supérieure des Télécommunications et des Technologies de l'Information et de la Communication · Oran</div><ul><li>Spécialité : Télécommunications et Réseaux IP.</li><li>Enseignements : réseaux TCP/IP, routage, commutation, systèmes d'exploitation, programmation et infrastructures de télécommunications.</li><li>En cinquième année : SDN, sécurité des données et des réseaux, gestion et ingénierie du trafic, réseaux avancés.</li></ul></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">2022</div><div class="timeline-content"><h3>Baccalauréat — Série Mathématiques</h3><div class="timeline-org">Mention Très Bien · 16/20</div><p class="soft-label">Diplôme obtenu</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experiences">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">03 / EXPÉRIENCES & ENGAGEMENT</div><h2>Découvrir le terrain,<br/>apprendre en équipe.</h2><p class="section-lead">Des stages d'observation dans les télécommunications et un engagement associatif de trois ans.</p></div><span class="soft-label">STAGES & CLUB</span></div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><div class="timeline-date">JUILLET 2026</div><div class="timeline-content"><h3>Stagiaire — Département IP Backbone</h3><div class="timeline-org">OPTIMUM Algérie (Djezzy) · Secteur Technology & Innovation</div><ul><li>Découverte de l'environnement technique du réseau IP Backbone et des infrastructures de transport IP.</li><li>Introduction aux enjeux de sécurité réseau et à l'environnement d'un SOC.</li></ul></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">AOÛT — SEPT. 2025</div><div class="timeline-content"><h3>Stagiaire — ESTC</h3><div class="timeline-org">Algérie Télécom · Direction opérationnelle des télécommunications d'Alger Centre</div><ul><li>Découverte des activités techniques liées aux réseaux de télécommunications.</li><li>Observation des équipements et des opérations de maintenance sur le terrain.</li></ul></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">2022 — 2025</div><div class="timeline-content"><h3>Sous-cheffe du département Communication</h3><div class="timeline-org">Club scientifique Igenergy</div><ul><li>Participation à la préparation, à la planification et à l'organisation d'événements scientifiques.</li><li>Contribution aux activités de communication et à la coordination des événements du club.</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projets">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">04 / PROJETS</div><h2>Projets</h2><p class="section-lead">Des réalisations universitaires et personnelles : développement web, systèmes embarqués, programmation réseau, réseaux et data science.</p></div><span class="soft-label">RÉALISATIONS</span></div>
+        <div class="projects-grid">
+          <article class="project-card reveal"><div class="project-number">PROJET 01 / WEB</div><h3>Application web de gestion d'une agence de location</h3><p>Développement d'une application permettant la gestion des agences, des utilisateurs et des réservations, avec plusieurs rôles d'utilisateurs.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span></div><a class="repo" href="https://github.com/bounouarafarah/car-rental-web-app" target="_blank" rel="noreferrer">Code sur GitHub ↗</a></article>
+          <article class="project-card reveal"><div class="project-number">PROJET 02 / EMBARQUÉ</div><h3>Smart House Lock</h3><p>Prototype de serrure intelligente avec authentification par mot de passe sur carte Arduino : clavier, écran LCD, servomoteur et alarme après trois échecs. Projet en binôme.</p><div class="tags"><span class="tag">Arduino</span><span class="tag">Système embarqué</span><span class="tag">Authentification</span></div><a class="repo" href="https://github.com/bounouarafarah/smart-house-lock" target="_blank" rel="noreferrer">Code sur GitHub ↗</a></article>
+          <article class="project-card reveal"><div class="project-number">PROJET 03 / PROGRAMMATION RÉSEAU</div><h3>Morpion multijoueur en réseau</h3><p>Jeu client-serveur en Java : sockets TCP, serveur multi-threads, chat, mode tournoi et interface Swing. Projet individuel du module Programmation réseau.</p><div class="tags"><span class="tag">Java</span><span class="tag">Sockets</span><span class="tag">Threads</span><span class="tag">Swing</span></div><a class="repo" href="https://github.com/bounouarafarah/xo-multijoueur-java" target="_blank" rel="noreferrer">Code sur GitHub ↗</a></article>
+          <article class="project-card reveal"><div class="project-number">PROJET 04 / RÉSEAUX</div><h3>Lab réseau Oran/Alger</h3><p>Simulation d'un réseau multi-sites sur PNETLab : routage, redondance et transport.</p><div class="tags"><span class="tag">OSPF</span><span class="tag">HSRP</span><span class="tag">MPLS</span><span class="tag">VLAN</span><span class="tag">PNETLab</span></div><span class="repo-note">Documentation bientôt disponible</span></article>
+          <article class="project-card reveal"><div class="project-number">PROJET 05 / DATA SCIENCE</div><h3>Stage Data Science · Oasis Infobyte</h3><p>Projets de classification et de prédiction : fleurs Iris, détection de spam, prédiction des ventes.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Jupyter</span></div><a class="repo" href="https://github.com/bounouarafarah/OIBSIP" target="_blank" rel="noreferrer">Code sur GitHub ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="competences">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">05 / COMPÉTENCES</div><h2>Compétences techniques</h2><p class="section-lead">Connaissances et outils abordés au cours de ma formation et de mes projets.</p></div><span class="soft-label">TECH STACK</span></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><h3>Réseaux & télécommunications</h3><p>TCP/IP · Routage · Commutation · VLAN · IPv4/IPv6 · MPLS · FTTH/GPON · Réseaux mobiles</p></article>
+          <article class="skill-card reveal"><h3>Systèmes & sécurité</h3><p>Systèmes d'exploitation · Bases de sécurité réseau · Sensibilisation aux vulnérabilités Web · Découverte de l'environnement SOC</p></article>
+          <article class="skill-card reveal"><h3>Programmation & développement</h3><p>C · Python · Java · PHP · SQL · JavaScript · HTML · CSS</p></article>
+          <article class="skill-card reveal"><h3>Outils</h3><p>Cisco Packet Tracer · Visual Studio Code · Arduino</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">06 / CERTIFICATIONS & LANGUES</div><h2>Apprentissage continu</h2><p class="section-lead">Certifications, formations complémentaires et compétences linguistiques.</p></div><span class="soft-label">LEARNING LOG</span></div>
+        <div class="cert-grid">
+          <article class="cert-card reveal"><div class="cert-icon">⌘</div><h3>Cisco Networking Academy</h3><p>Operating Systems Basics · Septembre 2026</p></article>
+          <article class="cert-card reveal"><div class="cert-icon">◈</div><h3>Fortinet NSE 1</h3><p>Certification d'initiation à la cybersécurité</p></article>
+          <article class="cert-card reveal"><div class="cert-icon">▤</div><h3>Sécurité des Réseaux Informatiques</h3><p>FUN MOOC · Institut Mines-Télécom · Badge de réussite obtenu le 26/11/2026</p></article>
+        </div>
+        <div style="height:26px"></div>
+        <div class="languages">
+          <div class="language"><strong>Arabe</strong><span>Langue maternelle</span></div>
+          <div class="language"><strong>Français</strong><span>B2 · TCF Tout Public · 459 points</span></div>
+          <div class="language"><strong>Anglais</strong><span>C2 · EF SET</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div><div class="section-index">07 / CONTACT</div><h2>Échangeons sur les réseaux<br/>et les infrastructures numériques.</h2><p>Pour toute question concernant mon parcours, mes projets ou une opportunité académique.</p><div class="contact-links"><a href="mailto:farah.bounouara@ensttic.dz">farah.bounouara@ensttic.dz</a><a href="https://www.linkedin.com/in/bounouara-farah-426b2a306" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/bounouarafarah" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+          <a class="btn btn-primary" href="CV_Farah_Bounouara_2026-2027.pdf" download>Télécharger le CV <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><span>© 2026 Farah Bounouara · Portfolio académique</span><a href="#accueil">Retour en haut ↑</a><span>Conçu avec soin · Oran, Algérie</span></div></footer>
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .10 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(section => activeObserver.observe(section));
+  </script>
+</body>
+</html>
